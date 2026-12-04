@@ -1,0 +1,47 @@
+name: Feature request
+description: Propose a new check, test, register feature or flow improvement.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project prefers small, verifiable additions. A feature is most useful
+        when it comes with the check that proves the DUT does it — and ideally the
+        mutation that proves the check works.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing
+      description: Which behaviour is not verified today, or which flow is awkward?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: New test, sequence, coverage bin, mutation, script or CI job?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - RTL (new register / protocol feature)
+        - Lite testbench (Verilator)
+        - UVM testbench
+        - Coverage model
+        - Mutation testing
+        - Regression / CI / dashboard
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How would we know it works?
+      description: The check, coverage bin or mutant that would demonstrate the feature.
+      placeholder: |
+        APB wait states: apb_item.pready_delay, driver holds PENABLE while PREADY=0,
+        SVA a_access_until_ready, mutant BUG_PREADY_STUCK0.

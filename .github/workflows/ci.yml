@@ -1,0 +1,94 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"      # weekly, different random seeds
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verilator-regression:
+    name: Verilator regression + mutation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+
+      - name: Verilator version
+        run: verilator --version
+
+      - name: Lint RTL
+        run: make lint
+
+      - name: Regression (6 tests x 5 seeds)
+        run: python3 scripts/regress.py --seeds 5
+
+      - name: Mutation check (testbench must catch injected bugs)
+        run: python3 scripts/regress.py --mutants
+
+      - name: Build dashboard
+        if: always()
+        run: python3 scripts/make_dashboard.py
+
+      - name: Job summary
+        if: always()
+        run: cat regress_results/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regress-logs
+          path: regress_results/
+
+      - name: Upload dashboard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: docs/dashboard/
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/dashboard
+
+  uvm-static-check:
+    name: UVM elaboration (slang)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyslang
+      - name: Elaborate UVM testbench with slang
+        run: python3 scripts/check_uvm_syntax.py
+
+  deploy-pages:
+    name: Deploy dashboard to Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verilator-regression
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

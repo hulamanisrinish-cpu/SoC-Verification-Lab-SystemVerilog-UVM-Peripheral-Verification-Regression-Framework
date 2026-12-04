@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in the RTL, testbench, scripts or CI does not behave as documented.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. If this is a failed random seed, please include the
+        seed so the failure can be reproduced exactly.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you run, what did you expect, what did you get?
+      placeholder: |
+        make regress -> timer_irq seed 3 reports [SCB] MISMATCH ...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        make waves TEST=timer_irq SEED=3
+        verilator --lint-only -Wall --top-module timer_periph rtl/timer_periph.sv
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Seed (if a random test failed)
+      placeholder: "3"
+  - type: dropdown
+    id: flow
+    attributes:
+      label: Flow
+      options:
+        - Verilator lite flow (tb/lite)
+        - UVM flow (tb/uvm) on a commercial simulator
+        - Scripts / CI
+        - RTL only
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Simulator and version, OS, Python version.
+      placeholder: |
+        Verilator 5.054, Ubuntu 24.04 (WSL2), Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: First useful lines only, in a code block.
+      render: shell
