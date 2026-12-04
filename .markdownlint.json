@@ -1,0 +1,12 @@
+# markdownlint configuration for the README and docs.
+# Disabled rules are ones that do not apply to GitHub-rendered project docs:
+#   MD013 line-length     prose and tables are author-wrapped, not column-wrapped
+#   MD033 no-inline-html  <details>/<summary> and <sub> are used for collapsible logs
+#   MD060 table style     tables are written compactly for readable diffs
+#   MD010 no-hard-tabs    real `time` output in console blocks contains tabs
+{
+  "MD013": false,
+  "MD033": false,
+  "MD060": false,
+  "MD010": { "code_blocks": false }
+}

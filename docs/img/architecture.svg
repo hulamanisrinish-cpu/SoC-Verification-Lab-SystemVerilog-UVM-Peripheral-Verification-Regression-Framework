@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="t d">
+  <title id="t">Timer peripheral verification architecture</title>
+  <desc id="d">Testbench of tests driving sequences into a sequencer and driver, an APB interface, the timer_periph DUT with bound SVA, a monitor feeding a scoreboard and functional coverage. Left lane labels mark the Verilator lite flow and the UVM flow.</desc>
+  <defs>
+    <style>
+      .bg   { fill:#ffffff; }
+      .box  { fill:#f8fafc; stroke:#cbd5e1; stroke-width:1.5; }
+      .tb   { fill:#ffffff; stroke:#94a3b8; stroke-width:1.5; stroke-dasharray:7 5; }
+      .dut  { fill:#eef2ff; stroke:#6366f1; stroke-width:2; }
+      .sva  { fill:#fffbeb; stroke:#f59e0b; stroke-width:1.5; }
+      .t-h  { font:600 14px "Segoe UI",Helvetica,Arial,sans-serif; fill:#0f172a; }
+      .t-s  { font:11.5px "Cascadia Mono","Consolas",monospace; fill:#475569; }
+      .t-n  { font:11px "Segoe UI",Helvetica,Arial,sans-serif; fill:#64748b; }
+      .t-l  { font:10.5px "Segoe UI",Helvetica,Arial,sans-serif; fill:#334155; letter-spacing:.02em; }
+      .t-a  { font:10.5px "Segoe UI",Helvetica,Arial,sans-serif; fill:#1e293b; }
+      .flow { fill:none; stroke:#475569; stroke-width:1.6; marker-end:url(#arrow); }
+      .flow-b { fill:none; stroke:#475569; stroke-width:1.6; marker-start:url(#arrow); marker-end:url(#arrow); }
+      .lite { fill:#0d9488; }
+      .uvm  { fill:#7c3aed; }
+      .warn { fill:#b45309; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1500" height="900"/>
+
+  <!-- title -->
+  <text x="44" y="46" style="font:700 24px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#0f172a">APB timer verification architecture</text>
+  <text x="44" y="70" class="t-n" style="font-size:12.5px">rtl/timer_periph.sv — APB3 slave, 1 clock domain, 5 registers, 7 assertions + 2 covers bound in</text>
+
+  <!-- testbench boundary -->
+  <rect class="tb" x="40" y="92" width="1030" height="770" rx="14"/>
+  <text x="60" y="118" class="t-l">TESTBENCH — SystemVerilog classes (one architecture, two simulators)</text>
+
+  <!-- tests -->
+  <rect class="box" x="70" y="140" width="240" height="96" rx="8"/>
+  <text x="86" y="163" class="t-h">Tests</text>
+  <text x="86" y="184" class="t-s">smoke · reg_rw · bad_addr</text>
+  <text x="86" y="201" class="t-s">timer_irq · load_corner</text>
+  <text x="86" y="218" class="t-s">rand_stress</text>
+
+  <!-- sequences -->
+  <rect class="box" x="70" y="292" width="240" height="96" rx="8"/>
+  <text x="86" y="315" class="t-h">Sequences</text>
+  <text x="86" y="336" class="t-s">reset · reg_walk · bad_addr</text>
+  <text x="86" y="353" class="t-s">irq · rand (constrained)</text>
+  <text x="86" y="374" class="t-n" style="font-size:10px">lite: test bodies · UVM: timer_*_seq</text>
+
+  <!-- sequencer -->
+  <rect class="box" x="360" y="292" width="210" height="72" rx="8"/>
+  <text x="376" y="316" class="t-h">Sequencer</text>
+  <text x="376" y="337" class="t-s">uvm_sequencer #(apb_item)</text>
+  <text x="376" y="354" class="t-n" style="font-size:10px">UVM only — lite calls the driver</text>
+
+  <!-- driver -->
+  <rect class="box" x="360" y="404" width="210" height="84" rx="8"/>
+  <text x="376" y="428" class="t-h">Driver</text>
+  <text x="376" y="449" class="t-s">apb_driver / lite::driver</text>
+  <text x="376" y="466" class="t-s">SETUP → ACCESS</text>
+  <text x="376" y="481" class="t-n" style="font-size:10px">zero wait-state, pready = 1</text>
+
+  <!-- apb_if -->
+  <rect class="box" x="330" y="548" width="720" height="60" rx="8"/>
+  <text x="348" y="572" class="t-h">apb_if</text>
+  <text x="348" y="594" class="t-s">psel penable pwrite paddr[7:0] pwdata[31:0] → prdata pready pslverr irq + cap_* (registered sample)</text>
+
+  <!-- monitor -->
+  <rect class="box" x="600" y="648" width="220" height="74" rx="8"/>
+  <text x="616" y="672" class="t-h">Monitor</text>
+  <text x="616" y="693" class="t-s">apb_monitor / lite::monitor</text>
+  <text x="616" y="710" class="t-n" style="font-size:10px">one txn per completed transfer</text>
+
+  <!-- scoreboard -->
+  <rect class="box" x="880" y="648" width="215" height="74" rx="8"/>
+  <text x="896" y="672" class="t-h">Scoreboard</text>
+  <text x="896" y="693" class="t-s">reference model + compare</text>
+  <text x="896" y="710" class="t-n" style="font-size:10px">CTRL / LOAD / SCRATCH / pslverr</text>
+
+  <!-- coverage -->
+  <rect class="box" x="600" y="770" width="220" height="70" rx="8"/>
+  <text x="616" y="794" class="t-h">Functional coverage</text>
+  <text x="616" y="815" class="t-s">20 bins (lite) · covergroup (UVM)</text>
+  <text x="616" y="831" class="t-n" style="font-size:10px">addr × rw, LOAD classes, W1C, irq</text>
+
+  <!-- DUT -->
+  <rect class="dut" x="1120" y="420" width="330" height="320" rx="10"/>
+  <text x="1140" y="448" style="font:700 16px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#312e81">timer_periph</text>
+  <text x="1140" y="468" class="t-n" style="font-size:10px">RTL under test — APB3 slave, 120 lines</text>
+  <line x1="1140" y1="480" x2="1430" y2="480" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="1140" y="502" class="t-s">pclk / presetn</text>
+  <text x="1140" y="522" class="t-s">psel penable pwrite paddr</text>
+  <text x="1140" y="542" class="t-s">pwdata → prdata</text>
+  <text x="1140" y="562" class="t-s">pready = 1  (0 wait states)</text>
+  <text x="1140" y="582" class="t-s">pslverr = access &amp; !addr_ok</text>
+  <text x="1140" y="602" class="t-s">irq = irq_pend &amp; irq_en</text>
+  <line x1="1140" y1="616" x2="1430" y2="616" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="1140" y="638" class="t-n" style="font-size:10px">CTRL STATUS LOAD COUNT SCRATCH</text>
+  <text x="1140" y="658" class="t-n" style="font-size:10px">down-counter, period = LOAD + 1</text>
+  <text x="1140" y="678" class="t-n" style="font-size:10px">STATUS.IRQ_PEND is write-1-to-clear</text>
+  <text x="1140" y="700" class="t-n" style="font-size:10px">mutation defines: BUG_NO_ERR / BUG_W1C</text>
+  <text x="1140" y="718" class="t-n" style="font-size:10px">/ BUG_LOAD_MSB (all caught)</text>
+
+  <!-- SVA -->
+  <rect class="sva" x="1120" y="790" width="330" height="72" rx="8"/>
+  <text x="1140" y="814" style="font:600 13px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#78350f">timer_assertions (bind)</text>
+  <text x="1140" y="833" class="t-s">7 assert · 2 cover</text>
+  <text x="1140" y="850" class="t-n" style="font-size:10px">protocol, no-X, irq definition, count</text>
+
+  <!-- irq out -->
+  <line class="flow" x1="1450" y1="575" x2="1478" y2="575"/>
+  <text x="1450" y="565" class="t-a" style="font-size:10px">irq</text>
+
+  <!-- arrows -->
+  <line class="flow" x1="190" y1="236" x2="190" y2="288"/>
+  <text x="198" y="266" class="t-a">run()</text>
+
+  <line class="flow" x1="310" y1="328" x2="356" y2="328"/>
+  <text x="313" y="321" class="t-a" style="font-size:9.5px">start()</text>
+
+  <line class="flow" x1="465" y1="364" x2="465" y2="400"/>
+  <text x="473" y="386" class="t-a">get_next_item</text>
+
+  <line class="flow" x1="465" y1="488" x2="465" y2="544"/>
+  <text x="473" y="519" class="t-a">1 ns after posedge</text>
+
+  <line class="flow" x1="1054" y1="566" x2="1116" y2="566"/>
+  <text x="1058" y="558" class="t-a" style="font-size:9.5px">request</text>
+  <line class="flow" x1="1116" y1="588" x2="1054" y2="588"/>
+  <text x="1058" y="604" class="t-a" style="font-size:9.5px">response</text>
+
+  <line class="flow" x1="700" y1="608" x2="700" y2="644"/>
+  <text x="708" y="632" class="t-a">tap</text>
+
+  <line class="flow" x1="824" y1="685" x2="876" y2="685"/>
+  <text x="830" y="678" class="t-a" style="font-size:9.5px">ap.write()</text>
+
+  <line class="flow" x1="700" y1="726" x2="700" y2="766"/>
+  <text x="708" y="752" class="t-a">sample</text>
+
+  <line class="flow" x1="1285" y1="780" x2="1285" y2="744"/>
+  <text x="1293" y="768" class="t-a" style="font-size:9.5px">observe DUT</text>
+
+  <!-- legend -->
+  <rect x="44" y="880" width="1400" height="1" fill="#e2e8f0"/>
+  <circle cx="60" cy="876" r="4" class="lite"/>
+  <text x="70" y="880" class="t-a">Verilator lite flow — class-based, open source, runs in CI</text>
+  <circle cx="430" cy="876" r="4" class="uvm"/>
+  <text x="440" y="880" class="t-a">UVM flow — same architecture on Questa / VCS / Xcelium</text>
+  <circle cx="855" cy="876" r="4" class="warn"/>
+  <text x="865" y="880" class="t-a">SVA bound into the DUT, active in both flows</text>
+</svg>

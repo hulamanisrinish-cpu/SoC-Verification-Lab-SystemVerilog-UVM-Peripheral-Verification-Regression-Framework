@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "SoC Verification Lab: SystemVerilog + UVM Peripheral Verification and Regression Framework"
+message: "If you use this verification environment or its mutation/regression flow in your own work, please cite it as below."
+type: software
+authors:
+  - family-names: "Hulamani"
+    given-names: "Srinish"
+    affiliation: "KLE Institute of Technology, Department of Electronics and Communication Engineering"
+    email: "hulamanisrinish@gmail.com"
+repository-code: "https://github.com/hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework"
+url: "https://github.com/hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-04"
+keywords:
+  - systemverilog
+  - uvm
+  - verification
+  - apb
+  - asic
+  - verilator
+  - functional-coverage
+  - constrained-random
+  - mutation-testing
+abstract: >-
+  An APB3 timer-peripheral verification environment with two interchangeable
+  testbench flows: a class-based Verilator flow that runs in CI (6 tests x 5
+  seeds, 20 functional coverage bins, 3 injected bugs caught) and a UVM flow for
+  Questa/VCS/Xcelium, checked statically with slang. Includes SVA bound into the
+  DUT, a regression runner, a mutation-test harness and a generated dashboard.

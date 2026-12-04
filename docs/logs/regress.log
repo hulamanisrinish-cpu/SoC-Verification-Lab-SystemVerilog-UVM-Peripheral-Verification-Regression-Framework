@@ -1,0 +1,20 @@
+python3 scripts/regress.py --seeds 5
+## Regression summary
+
+| test | seeds | pass | fail |
+|---|---|---|---|
+| bad_addr | 5 | 5 | 0 |
+| load_corner | 5 | 5 | 0 |
+| rand_stress | 5 | 5 | 0 |
+| reg_rw | 5 | 5 | 0 |
+| smoke | 5 | 5 | 0 |
+| timer_irq | 5 | 5 | 0 |
+
+Best single-run functional coverage: 100% of bins
+
+**Total: 30/30 passed**
+
+real	0m44.579s
+user	0m34.802s
+sys	0m3.897s
+regress rc=0

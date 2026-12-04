@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regression dashboard — SoC Verification Lab</title>
+<style>
+  :root { --bg:#0b1120; --panel:#111c31; --line:#1e2d47; --ink:#e2e8f0; --dim:#8b9cb6;
+           --ok:#22c55e; --bad:#ef4444; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+          font:15px/1.55 "Segoe UI",Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:36px 24px 60px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:28px; }
+  h1 { margin:0 0 6px; font-size:26px; letter-spacing:-.01em; }
+  h1 span { color:var(--accent); }
+  .sub { color:var(--dim); font-size:13.5px; }
+  .sub code { color:var(--ink); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+           gap:14px; margin-bottom:32px; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .kpi .v { font-size:27px; font-weight:650; letter-spacing:-.02em; }
+  .kpi .l { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim);
+        margin:34px 0 12px; font-weight:600; }
+  table { width:100%; border-collapse:collapse; background:var(--panel);
+           border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:13.5px; }
+  th, td { padding:9px 11px; text-align:left; border-bottom:1px solid var(--line); }
+  thead th { background:#0e1729; color:var(--dim); font-size:11.5px;
+              text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  tbody th { font-family:"Cascadia Mono",Consolas,monospace; font-weight:500; }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom:none; }
+  td.ok { background:rgba(34,197,94,.14); color:var(--ok); text-align:center; font-weight:700; }
+  td.fail { background:rgba(239,68,68,.18); color:var(--bad); text-align:center; font-weight:700; }
+  td.na { color:#3f4d63; text-align:center; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .mono { font-family:"Cascadia Mono",Consolas,monospace; font-size:12.5px; }
+  .ok-txt { color:var(--ok); } .fail-txt { color:var(--bad); font-weight:700; }
+  .muted { color:var(--dim); }
+  .fails { margin:0; padding-left:20px; color:#fca5a5; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+            color:var(--dim); font-size:12px; }
+  footer a { color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Regression dashboard <span>·</span> timer_periph</h1>
+    <div class="sub">
+      APB3 timer peripheral &mdash; Verilator lite flow &middot;
+      last run <code>2026-12-04T20:03:11+00:00</code> &middot; commit <code>uncommitted</code> &middot;
+      Verilator 5.054 2026-11-01 rev conda-forge build
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">30/30</div><div class="l">tests × seeds passed</div></div>
+    <div class="kpi"><div class="v" style="color:var(--ok)">100%</div><div class="l">pass rate</div></div>
+    <div class="kpi"><div class="v">100%</div><div class="l">functional coverage (20 bins)</div></div>
+    <div class="kpi"><div class="v">3/3</div><div class="l">mutants caught</div></div>
+    <div class="kpi"><div class="v">44s</div><div class="l">total runtime</div></div>
+  </div>
+
+  <h2>Pass / fail per test × seed</h2>
+  <table>
+    <thead><tr><th>test</th><th>s1</th><th>s2</th><th>s3</th><th>s4</th><th>s5</th><th>best bins</th><th>cov</th></tr></thead>
+    <tbody><tr><th>bad_addr</th><td class="ok" title="seed 1: pass, 6/20 bins, 0.04s"><span>&#10003;</span></td><td class="ok" title="seed 2: pass, 6/20 bins, 0.05s"><span>&#10003;</span></td><td class="ok" title="seed 3: pass, 6/20 bins, 0.03s"><span>&#10003;</span></td><td class="ok" title="seed 4: pass, 6/20 bins, 0.04s"><span>&#10003;</span></td><td class="ok" title="seed 5: pass, 6/20 bins, 0.04s"><span>&#10003;</span></td><td class='num'>6/20</td><td class='num'>30%</td></tr><tr><th>load_corner</th><td class="ok" title="seed 1: pass, 7/20 bins, 0.02s"><span>&#10003;</span></td><td class="ok" title="seed 2: pass, 7/20 bins, 0.03s"><span>&#10003;</span></td><td class="ok" title="seed 3: pass, 7/20 bins, 0.04s"><span>&#10003;</span></td><td class="ok" title="seed 4: pass, 7/20 bins, 0.03s"><span>&#10003;</span></td><td class="ok" title="seed 5: pass, 7/20 bins, 0.04s"><span>&#10003;</span></td><td class='num'>7/20</td><td class='num'>35%</td></tr><tr><th>rand_stress</th><td class="ok" title="seed 1: pass, 20/20 bins, 0.06s"><span>&#10003;</span></td><td class="ok" title="seed 2: pass, 20/20 bins, 0.06s"><span>&#10003;</span></td><td class="ok" title="seed 3: pass, 20/20 bins, 0.07s"><span>&#10003;</span></td><td class="ok" title="seed 4: pass, 20/20 bins, 0.06s"><span>&#10003;</span></td><td class="ok" title="seed 5: pass, 20/20 bins, 0.05s"><span>&#10003;</span></td><td class='num'>20/20</td><td class='num'>100%</td></tr><tr><th>reg_rw</th><td class="ok" title="seed 1: pass, 12/20 bins, 0.05s"><span>&#10003;</span></td><td class="ok" title="seed 2: pass, 12/20 bins, 0.04s"><span>&#10003;</span></td><td class="ok" title="seed 3: pass, 12/20 bins, 0.03s"><span>&#10003;</span></td><td class="ok" title="seed 4: pass, 12/20 bins, 0.04s"><span>&#10003;</span></td><td class="ok" title="seed 5: pass, 12/20 bins, 0.05s"><span>&#10003;</span></td><td class='num'>12/20</td><td class='num'>60%</td></tr><tr><th>smoke</th><td class="ok" title="seed 1: pass, 6/20 bins, 0.05s"><span>&#10003;</span></td><td class="ok" title="seed 2: pass, 6/20 bins, 0.04s"><span>&#10003;</span></td><td class="ok" title="seed 3: pass, 6/20 bins, 0.03s"><span>&#10003;</span></td><td class="ok" title="seed 4: pass, 6/20 bins, 0.05s"><span>&#10003;</span></td><td class="ok" title="seed 5: pass, 6/20 bins, 0.04s"><span>&#10003;</span></td><td class='num'>6/20</td><td class='num'>30%</td></tr><tr><th>timer_irq</th><td class="ok" title="seed 1: pass, 8/20 bins, 0.05s"><span>&#10003;</span></td><td class="ok" title="seed 2: pass, 8/20 bins, 0.04s"><span>&#10003;</span></td><td class="ok" title="seed 3: pass, 8/20 bins, 0.03s"><span>&#10003;</span></td><td class="ok" title="seed 4: pass, 8/20 bins, 0.04s"><span>&#10003;</span></td><td class="ok" title="seed 5: pass, 8/20 bins, 0.03s"><span>&#10003;</span></td><td class='num'>8/20</td><td class='num'>40%</td></tr></tbody>
+  </table>
+
+  <h2>Mutation testing</h2>
+  <table>
+    <thead><tr><th>injected bug</th><th>caught by</th><th>status</th></tr></thead>
+    <tbody><tr><td class='mono'>BUG_NO_ERR</td><td class='mono'>bad_addr, rand_stress</td><td class='ok-txt'>caught</td></tr><tr><td class='mono'>BUG_W1C</td><td class='mono'>timer_irq</td><td class='ok-txt'>caught</td></tr><tr><td class='mono'>BUG_LOAD_MSB</td><td class='mono'>reg_rw, rand_stress</td><td class='ok-txt'>caught</td></tr></tbody>
+  </table>
+
+  <h2>Failures</h2><p class='muted'>None. Every test × seed in the last run passed.</p>
+
+  <footer>
+    Generated by <code>scripts/make_dashboard.py</code> from
+    <code>regress_results/summary.json</code>, <code>mutants.json</code> and <code>meta.json</code>.
+    Source: <a href="https://github.com/hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework">GitHub</a>.
+    UVM flow is not simulated in CI (it needs Questa / VCS / Xcelium); CI only statically elaborates it.
+  </footer>
+</div>
+</body>
+</html>
