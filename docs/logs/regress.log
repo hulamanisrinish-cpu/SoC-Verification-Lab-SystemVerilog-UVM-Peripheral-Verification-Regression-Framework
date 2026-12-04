@@ -14,7 +14,7 @@ Best single-run functional coverage: 100% of bins
 
 **Total: 30/30 passed**
 
-real	0m44.579s
-user	0m34.802s
-sys	0m3.897s
+real	0m46.890s
+user	0m37.032s
+sys	0m4.113s
 regress rc=0

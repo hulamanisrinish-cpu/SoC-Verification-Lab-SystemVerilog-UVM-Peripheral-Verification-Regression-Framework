@@ -3,7 +3,7 @@ BUG_NO_ERR     CAUGHT by bad_addr, rand_stress
 BUG_W1C        CAUGHT by timer_irq
 BUG_LOAD_MSB   CAUGHT by reg_rw, rand_stress
 
-real	2m15.984s
-user	1m49.056s
-sys	0m8.961s
+real	2m10.919s
+user	1m45.586s
+sys	0m8.641s
 mutants rc=0

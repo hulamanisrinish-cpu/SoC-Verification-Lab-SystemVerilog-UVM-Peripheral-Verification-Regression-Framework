@@ -52,7 +52,7 @@ the machine described in the note at the end of this section.
 | UVM testbench | **elaborates with 0 errors** (slang 12.2 / pyslang 12.2.0) | `python3 scripts/check_uvm_syntax.py` |
 | Determinism | every run seeded; a failing seed reproduces exactly | `+verilator+seed+N` |
 | Code size | 209 lines RTL · 404 lines lite TB · 538 lines UVM TB · 736 lines tooling | `wc -l` |
-| Runtime | regression **44.6 s**, mutation run **2 m 16 s** (cold build included, 8 vCPU WSL2) | `time make regress`, `time make mutants` |
+| Runtime | regression **46.9 s**, mutation run **2 m 11 s** (cold build included, 8 vCPU WSL2) | `time make regress`, `time make mutants` |
 
 Coverage is measured by the testbench's own bin model (`class coverage` in
 `tb/lite/lite_pkg.sv`, `covergroup cg` in `tb/uvm/timer_coverage.sv`), not by a
@@ -235,7 +235,7 @@ Best single-run functional coverage: 100% of bins
 **Total: 30/30 passed**
 ```
 
-![Terminal output of make regress: 30/30 passed, 100% of bins, 44.6 s wall time](docs/img/regress.png)
+![Terminal output of make regress: 30/30 passed, 100% of bins, 46.9 s wall time](docs/img/regress.png)
 
 A single run looks like this (real output, `+TEST=timer_irq`):
 
@@ -370,9 +370,9 @@ Best single-run functional coverage: 100% of bins
 
 **Total: 30/30 passed**
 
-real	0m44.579s
-user	0m34.802s
-sys	0m3.897s
+real	0m46.890s
+user	0m37.032s
+sys	0m4.113s
 regress rc=0
 ```
 
@@ -399,7 +399,7 @@ BUG_W1C        CAUGHT by timer_irq
 BUG_LOAD_MSB   CAUGHT by reg_rw, rand_stress
 ```
 
-![Terminal output of make mutants: all three injected bugs caught, 2 m 16 s wall time](docs/img/mutants.png)
+![Terminal output of make mutants: all three injected bugs caught, 2 m 11 s wall time](docs/img/mutants.png)
 
 ### The W1C hole
 
@@ -440,9 +440,9 @@ BUG_NO_ERR     CAUGHT by bad_addr, rand_stress
 BUG_W1C        CAUGHT by timer_irq
 BUG_LOAD_MSB   CAUGHT by reg_rw, rand_stress
 
-real	2m15.984s
-user	1m49.056s
-sys	0m8.961s
+real	2m10.919s
+user	1m45.586s
+sys	0m8.641s
 mutants rc=0
 ```
 
