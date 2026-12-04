@@ -1,0 +1,11 @@
+build/
+regress_results/
+*.vcd
+*.fst
+work/
+transcript
+*.ucdb
+simv*
+csrc/
+xcelium.d/
+__pycache__/
